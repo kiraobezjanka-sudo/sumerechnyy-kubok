@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090b18" />
+    <title>Сумеречный кубок</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <header class="title-row">
+        <div>
+          <p class="eyebrow">НОЧНАЯ ГОНКА НА ДВОИХ</p>
+          <h1>Сумеречный кубок</h1>
+        </div>
+        <button id="soundButton" class="icon-button" type="button" aria-pressed="false" title="Включить звук">♪</button>
+      </header>
+
+      <section class="hud" aria-label="Состояние гонки">
+        <div><span>КРУГ</span><strong id="lapValue">1 / 2</strong></div>
+        <div><span>МЕСТО</span><strong id="placeValue">—</strong></div>
+        <div><span>СКОРОСТЬ</span><strong id="speedValue">0</strong></div>
+        <div><span>ВРЕМЯ</span><strong id="timeValue">00:00</strong></div>
+      </section>
+
+      <div id="stage" class="stage">
+        <canvas id="gameCanvas" width="960" height="600" aria-label="Ночная гоночная трасса"></canvas>
+
+        <div id="overlay" class="overlay">
+          <div class="panel">
+            <p class="panel-kicker">ДВА КРУГА · ОДИН ПОБЕДИТЕЛЬ</p>
+            <h2 id="overlayTitle">Ночная трасса ждёт</h2>
+            <p id="overlayText">Обгони Луну и первым вернись к клетчатой черте. На траве машина теряет скорость.</p>
+            <div class="controls-card">
+              <span><kbd>WASD</kbd> / <kbd>←↑↓→</kbd> — ехать</span>
+              <span><kbd>ЛКМ</kbd> — ехать к курсору</span>
+              <span><kbd>Esc</kbd> — пауза</span>
+            </div>
+            <button id="primaryButton" class="primary-button" type="button">Начать гонку</button>
+          </div>
+        </div>
+
+        <div id="countdown" class="countdown" aria-live="polite"></div>
+        <div id="toast" class="toast" aria-live="polite"></div>
+      </div>
+
+      <footer class="footer-row">
+        <p><span class="dot dot-player"></span>Ты — Мята <span class="dot dot-ai"></span>Соперник — Луна</p>
+        <div>
+          <button id="pauseButton" type="button">Пауза</button>
+          <button id="restartButton" type="button">Заново</button>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
