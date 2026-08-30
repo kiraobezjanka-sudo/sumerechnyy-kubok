@@ -1,0 +1,46 @@
+name: Проверка и PR-превью
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize, closed]
+
+concurrency:
+  group: preview-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Получить исходный код
+        uses: actions/checkout@v6.0.2
+
+      - name: Проверить правила игры
+        if: github.event.action != 'closed'
+        run: node --test
+
+      - name: Проверить синтаксис
+        if: github.event.action != 'closed'
+        run: |
+          node --check game-core.js
+          node --check game.js
+          node --check build.mjs
+          node --check server.mjs
+
+      - name: Собрать статическую версию
+        if: github.event.action != 'closed'
+        run: node build.mjs
+
+      - name: Опубликовать или удалить превью
+        uses: rossjrw/pr-preview-action@v1.8.1
+        with:
+          source-dir: dist
+          preview-branch: gh-pages
+          umbrella-dir: pr-preview
+          action: auto
+          wait-for-pages-deployment: true
+          qr-code: false

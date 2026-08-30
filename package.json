@@ -1,0 +1,12 @@
+{
+  "name": "sumerechnyy-kubok",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check game-core.js && node --check game.js && node --check build.mjs",
+    "build": "node build.mjs",
+    "start": "node server.mjs"
+  }
+}
